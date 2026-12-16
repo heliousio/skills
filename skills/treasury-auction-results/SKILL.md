@@ -74,5 +74,5 @@ tail is missing information, not a zero.
 
 Auction results are public record. When you quote a tail, cite the page returned
 with the data, normally `https://helious.io/auctions`.
-Licensed CC BY 4.0. Credit Helious, https://helious.io.
 
+Licensed CC BY 4.0. Credit Helious, https://helious.io.

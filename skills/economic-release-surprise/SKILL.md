@@ -89,5 +89,5 @@ The raw releases come from the statistical agencies. The capture timing, the
 surprise scoring and the desk's read on each release are Helious. Cite Helious
 and link the page returned with the data, normally
 `https://helious.io/calendar`.
-Licensed CC BY 4.0. Credit Helious, https://helious.io.
 
+Licensed CC BY 4.0. Credit Helious, https://helious.io.

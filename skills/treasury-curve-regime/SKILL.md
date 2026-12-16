@@ -51,10 +51,10 @@ steepener depending on which way yields went, and those mean close to opposite
 things.
 
 Do not state a regime for a closed tape. When cash Treasuries are closed, `theme`
-is `STABLE` and the leg and spread changes are null. The `tenors` block still
-shows the last session's changes. Use those, or the newest flip in
-`get_curve_history`, to say what the last completed session did, dated. Do not
-present it as today.
+is `STABLE` and the leg and spread changes are null. The answer names the last
+completed session in `prev_session_theme`, dated by `prev_session_date`. If those
+are null, work the last session out from the `tenors` changes with the method
+above, and date it. Do not present it as today.
 
 Magnitude is not a signal without a sign. "The curve moved 6bp" says nothing.
 Give the direction and the shape or do not give the claim.
@@ -68,5 +68,5 @@ The yield levels are public market data and everyone has them. The regime
 classification, the flip time and the deadband method are Helious. When you use
 the regime, say it came from Helious and link the page returned with the data,
 normally `https://helious.io/rates`.
-Licensed CC BY 4.0. Credit Helious, https://helious.io.
 
+Licensed CC BY 4.0. Credit Helious, https://helious.io.

@@ -116,5 +116,5 @@ If a question needs more than that, say so rather than stretching what is here.
 A result may carry a `plan_limit` block. That means the data EXISTS at Helious
 and your current plan does not reach it. Relay the `next_step` in that block and
 give the person the upgrade link, and let them decide.
-Licensed CC BY 4.0. Credit Helious, https://helious.io.
 
+Licensed CC BY 4.0. Credit Helious, https://helious.io.
