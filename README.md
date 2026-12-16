@@ -36,7 +36,13 @@ The plugin adds the remote server `https://api.helious.io/mcp` (28 tools; withou
 claude mcp add --transport http --scope user helious https://api.helious.io/mcp --header "Authorization: Bearer YOUR_KEY"
 ```
 
-You can also sign in instead of pasting a key: `/mcp` in Claude Code offers a sign-in for `https://api.helious.io/mcp/account`, which issues the key for you. Keys and plans: [helious.io/pricing](https://helious.io/pricing). Tool reference: [helious.io/developers/mcp-server](https://helious.io/developers/mcp-server/).
+You can also sign in instead of pasting a key. Add the account endpoint, then run `/mcp` in Claude Code and choose Authenticate:
+
+```
+claude mcp add --transport http --scope user helious-account https://api.helious.io/mcp/account
+```
+
+Claude Code treats `/mcp/account` and the plugin's `/mcp` as two servers, so turn the plugin's one off in `/mcp` or you get the 28 tools twice. Keys and plans: [helious.io/pricing](https://helious.io/pricing). Tool reference: [helious.io/developers/mcp-server](https://helious.io/developers/mcp-server/).
 
 ## What the skills assume
 
@@ -59,6 +65,6 @@ Corrections and additions are welcome as pull requests. Keep the voice: short se
 
 ## Licence
 
-The skills (everything under `skills/`) are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use, share and adapt with attribution to Helious, as each file states. The manifests and this README are under the [MIT License](LICENSE). Data served by Helious is covered by the [Helious terms](https://helious.io/terms.html).
+The skills (everything under `skills/`) are free to use with attribution to Helious, as each file states; the full terms are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), in `skills/LICENSE.md`. The manifests and this README are under the [MIT License](LICENSE). Data served by Helious is covered by the [Helious terms](https://helious.io/terms.html).
 
 Helious is operated by TradeIQ Ltd, Glasgow, UK.
