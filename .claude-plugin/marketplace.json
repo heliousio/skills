@@ -5,22 +5,20 @@
     "url": "https://helious.io"
   },
   "metadata": {
-    "description": "Helious plugins for Claude Code: US macro and Treasury market data as an MCP server, with skills on reading it.",
-    "version": "1.0.0"
+    "description": "Helious plugins for Claude Code: US macro and Treasury market data as an MCP server, with skills on reading it."
   },
   "plugins": [
     {
       "name": "helious",
       "source": "./",
       "description": "Helious market data for your agent: the remote MCP server (US Treasury auctions with the tail, scored economic releases, the curve regime, the calendar, Fed odds) plus four skills on how to read the numbers.",
-      "version": "1.0.0",
       "author": {
         "name": "Helious",
         "url": "https://helious.io"
       },
       "homepage": "https://helious.io/developers/mcp-server/",
       "repository": "https://github.com/heliousio/skills",
-      "license": "MIT",
+      "license": "MIT AND CC-BY-4.0",
       "keywords": [
         "finance",
         "treasury",

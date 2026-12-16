@@ -28,13 +28,15 @@ claude plugin marketplace add heliousio/skills
 claude plugin install helious@helious
 ```
 
-The plugin adds the remote server `https://api.helious.io/mcp` (27 tools, works without a key for a first look) and the four skills. To use your own key and plan limits, add the server yourself instead:
+On Claude Code 2.1.292 or later the two steps are one: `claude plugin install helious --marketplace heliousio/skills`.
+
+The plugin adds the remote server `https://api.helious.io/mcp` (28 tools; without a key it answers five sample questions per conversation) and the four skills. To use your own key and plan limits, add the server yourself instead:
 
 ```
-claude mcp add --transport http helious https://api.helious.io/mcp --header "Authorization: Bearer YOUR_KEY"
+claude mcp add --transport http --scope user helious https://api.helious.io/mcp --header "Authorization: Bearer YOUR_KEY"
 ```
 
-Keys and plans: [helious.io/pricing](https://helious.io/pricing). Tool reference: [helious.io/developers/mcp-server](https://helious.io/developers/mcp-server/).
+You can also sign in instead of pasting a key: `/mcp` in Claude Code offers a sign-in for `https://api.helious.io/mcp/account`, which issues the key for you. Keys and plans: [helious.io/pricing](https://helious.io/pricing). Tool reference: [helious.io/developers/mcp-server](https://helious.io/developers/mcp-server/).
 
 ## What the skills assume
 
@@ -57,6 +59,6 @@ Corrections and additions are welcome as pull requests. Keep the voice: short se
 
 ## Licence
 
-The skills are free to use with attribution, as each file states. The manifests and this README are under the [MIT License](LICENSE). Data served by Helious is covered by the [Helious terms](https://helious.io/terms.html).
+The skills (everything under `skills/`) are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use, share and adapt with attribution to Helious, as each file states. The manifests and this README are under the [MIT License](LICENSE). Data served by Helious is covered by the [Helious terms](https://helious.io/terms.html).
 
 Helious is operated by TradeIQ Ltd, Glasgow, UK.

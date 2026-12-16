@@ -43,7 +43,7 @@ release, and say so when it changes the story.
 `get_economic_calendar` (MCP) or `GET /v1/calendar` gives releases with forecast,
 prior and the actual once it prints, plus Fed speakers and auction times.
 Defaults to yesterday through the next seven days. Filter by `country` for US,
-EU, GB or JP, and widen `days_back` and `days_ahead` for more.
+EU, GB, JP or DE, and widen `days_back` and `days_ahead` for more.
 
 To test a release's surprises over years, pass `event` (a series slug like
 `cpi`, or the name the calendar prints, like `GB: Retail Sales (MoM)`) to

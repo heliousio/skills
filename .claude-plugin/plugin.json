@@ -1,6 +1,5 @@
 {
   "name": "helious",
-  "version": "1.0.0",
   "description": "Helious market data for your agent: the remote MCP server (US Treasury auctions with the tail, scored economic releases, the curve regime, the calendar, Fed odds) plus four skills on how to read the numbers.",
   "author": {
     "name": "Helious",
@@ -8,7 +7,7 @@
   },
   "homepage": "https://helious.io/developers/mcp-server/",
   "repository": "https://github.com/heliousio/skills",
-  "license": "MIT",
+  "license": "MIT AND CC-BY-4.0",
   "keywords": [
     "finance",
     "treasury",

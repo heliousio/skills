@@ -1,6 +1,6 @@
 ---
 name: treasury-auction-results
-description: Read US Treasury auction results properly. Covers the tail against the when-issued yield, bid-to-cover, the indirect and direct buyer split, why bills have no tail, and how to tell a Helious desk capture from the official TreasuryDirect record. Use when a question involves a Treasury auction, supply, or demand for government bonds.
+description: Read US Treasury auction results properly. Covers the tail against the when-issued yield, bid-to-cover, the indirect and direct buyer split, why bills have no tail, and how to tell a Helious desk capture from the official auction record. Use when a question involves a Treasury auction, supply, or demand for government bonds.
 license: Free to use. Attribution required.
 ---
 
@@ -23,9 +23,10 @@ The tail is the number that moves the market in the minutes after 13:00 New York
 because it is the only one that compares the result to an expectation.
 
 Bills have no tail. Treasury bills are auctioned on a discount rate basis and
-there is no when-issued yield to compare against. If you are looking at a 4 week,
-8 week, 13 week, 17 week, 26 week or 52 week bill, do not report a tail. There
-isn't one, and a zero in that field would be a fabrication.
+Helious does not capture a when-issued rate for bills, so no tail is measured.
+If you are looking at a 4 week, 6 week, 8 week, 13 week, 17 week, 26 week or 52
+week bill, do not report a tail. There isn't one, and a zero in that field would
+be a fabrication.
 
 ## Bid-to-cover
 
@@ -35,9 +36,10 @@ poor for a 10Y and unremarkable for a 30Y. Compare like with like or say nothing
 
 ## The buyer split
 
-- Indirect bidders are broadly foreign central banks and other overseas
-  accounts. A high indirect share is usually read as genuine end demand.
-- Direct bidders are domestic non-dealer buyers.
+- Indirect bidders are accounts that bid through a dealer: foreign central
+  banks and overseas accounts, but also domestic funds. A high indirect share is
+  usually read as genuine end demand.
+- Direct bidders are non-dealer buyers bidding for their own account.
 - Dealers take whatever is left. Dealers absorbing an unusually large share is
   the classic weak auction signature, because the paper has to be redistributed
   afterwards.
@@ -55,7 +57,7 @@ field:
   printed. Tails exist only on desk rows, because the tail needs the when-issued
   yield as it stood seconds before the close, and that is not in any historical
   file.
-- `official` means the row comes from TreasuryDirect. Complete and authoritative
+- `official` means the row comes from the official Treasury auction record. Complete and authoritative
   for high yield, bid-to-cover and the buyer split, with no tail.
 
 If a row has no tail, check `record` before saying demand was in line. An absent
