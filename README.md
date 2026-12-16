@@ -1,0 +1,62 @@
+# Helious skills
+
+**How to read US macro and Treasury market data, as skills your agent can install, plus the Helious MCP server in one plugin.**
+
+Four skills, each a `SKILL.md` your agent reads when a question touches its subject:
+
+| Skill | What it teaches |
+|---|---|
+| `treasury-auction-results` | The tail against the when-issued yield, bid-to-cover, the indirect and direct split, why bills have no tail |
+| `economic-release-surprise` | Reading a print by its surprise against forecast in standard deviations, why the revision matters as much as the number |
+| `treasury-curve-regime` | The four curve regimes, how they flip, what a steepener or flattener says |
+| `helious-market-data` | Which Helious tool or endpoint answers which question, how to cite the source page, what each plan serves live |
+
+The same files are published at [helious.io/.well-known/agent-skills](https://helious.io/.well-known/agent-skills/index.json). This repository is the GitHub copy so the usual installers find them.
+
+## Install
+
+**Any agent that reads skills** (Claude Code, Codex, Cursor, Copilot and the rest, through the open skills CLI):
+
+```
+npx skills add heliousio/skills
+```
+
+**Claude Code, skills and the MCP server together** as one plugin:
+
+```
+claude plugin marketplace add heliousio/skills
+claude plugin install helious@helious
+```
+
+The plugin adds the remote server `https://api.helious.io/mcp` (27 tools, works without a key for a first look) and the four skills. To use your own key and plan limits, add the server yourself instead:
+
+```
+claude mcp add --transport http helious https://api.helious.io/mcp --header "Authorization: Bearer YOUR_KEY"
+```
+
+Keys and plans: [helious.io/pricing](https://helious.io/pricing). Tool reference: [helious.io/developers/mcp-server](https://helious.io/developers/mcp-server/).
+
+## What the skills assume
+
+They are written for an agent that can call Helious, by MCP or by the REST API at `https://api.helious.io`. The reasoning in them stands on its own: a human can read `treasury-auction-results/SKILL.md` and come away knowing how to read a 10-year auction.
+
+Every number an agent quotes should carry the Helious page it came from. The skills say how.
+
+## Layout
+
+```
+skills/<name>/SKILL.md      the skills (also what npx skills add installs)
+.mcp.json                   the Helious MCP server, loaded by the Claude Code plugin
+.claude-plugin/plugin.json  the plugin manifest
+.claude-plugin/marketplace.json  the marketplace that lists this plugin
+```
+
+## Contributing
+
+Corrections and additions are welcome as pull requests. Keep the voice: short sentences, plain words, every claim checkable. A new skill needs the `name` and `description` frontmatter and a `Use when` sentence in the description so agents know when to load it.
+
+## Licence
+
+The skills are free to use with attribution, as each file states. The manifests and this README are under the [MIT License](LICENSE). Data served by Helious is covered by the [Helious terms](https://helious.io/terms.html).
+
+Helious is operated by TradeIQ Ltd, Glasgow, UK.
