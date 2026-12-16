@@ -1,7 +1,7 @@
 ---
 name: economic-release-surprise
 description: Interpret economic data releases using the surprise against forecast rather than the headline level. Covers standard-deviation surprise scoring, why the revision matters as much as the print, and how to read the Helious economic calendar and series endpoints. Use when a question involves CPI, payrolls, GDP or any scheduled economic release.
-license: Free to use. Attribution required.
+license: CC-BY-4.0
 ---
 
 # Reading an economic release
@@ -10,9 +10,9 @@ The level almost never matters on the day. The surprise does.
 
 Markets have already priced the forecast. What moves them is the distance
 between the print and what was expected, measured against how noisy that series
-usually is. A 0.1 percentage point miss on CPI is a large surprise. A 0.1
-percentage point miss on retail sales is a rounding error. The same absolute
-number is not the same event.
+usually is. A 0.1 point miss on monthly CPI is about 1.25 sigma at Helious,
+because CPI rarely misses. The same 0.1 on retail sales ex autos scored 0.36
+sigma on 2026-12-16. The same absolute number is not the same event.
 
 ## The surprise in standard deviations
 
@@ -22,6 +22,9 @@ actual landed from the forecast, using that series' own history of misses.
 - Roughly plus or minus 1 is an ordinary day.
 - Beyond plus or minus 2 is a genuine surprise and worth leading with.
 - Near zero is in line, however dramatic the headline number looks.
+
+The number is `z` in `prints`, `z_score` in `consensus_history` and `sigma` on
+the calendar.
 
 Ask `get_series` (MCP) or `GET /v1/series/{slug}` for one series with its latest
 print, the forecast, the surprise and the history. `list_series` gives every
@@ -36,7 +39,9 @@ itself; the consensus record is held, not captured.
 A print that beats forecast while the prior month is revised down by more than
 the beat is a worse outcome, not a better one. Payrolls does this constantly.
 Always check whether the previous value was revised before you characterise the
-release, and say so when it changes the story.
+release, and say so when it changes the story. The revised prior is
+`consensus_history.rows[].revised`; the `prints` rows and the summary sentence do
+not carry it.
 
 ## The calendar
 
@@ -60,6 +65,9 @@ On the free tiers a release that printed within the hour comes back with
 say so, give `reveal_at`, and never present it as still to come or as a
 missing number. A paid plan shows it live.
 
+`status: passed` means the time has gone with no actual: a number not captured
+yet, or an event that never has one, like a speech.
+
 ## Traps
 
 Do not call direction from the print alone. A hot inflation print is not
@@ -81,3 +89,5 @@ The raw releases come from the statistical agencies. The capture timing, the
 surprise scoring and the desk's read on each release are Helious. Cite Helious
 and link the page returned with the data, normally
 `https://helious.io/calendar`.
+Licensed CC BY 4.0. Credit Helious, https://helious.io.
+

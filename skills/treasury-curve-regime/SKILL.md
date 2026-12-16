@@ -1,7 +1,7 @@
 ---
 name: treasury-curve-regime
 description: Read and explain the US Treasury curve regime correctly. Covers the four regimes (bull or bear, steepener or flattener), how Helious classifies them from leg averages with a deadband, and the traps that make models state the wrong regime. Use when a question involves the yield curve, 2s10s, steepening or flattening.
-license: Free to use. Attribution required.
+license: CC-BY-4.0
 ---
 
 # Reading the Treasury curve regime
@@ -23,7 +23,7 @@ Combine them and there are exactly four regimes:
 
 | Regime | What happened | Usually reads as |
 |---|---|---|
-| Bull steepener | Yields fell, front end fell more | Rate cuts being priced in |
+| Bull steepener | Yields fell, front end fell more | Cuts priced in, or hikes priced out |
 | Bull flattener | Yields fell, long end fell more | Growth fear, flight to duration |
 | Bear steepener | Yields rose, long end rose more | Supply, term premium, inflation risk |
 | Bear flattener | Yields rose, front end rose more | Hikes being priced in, policy tightening |
@@ -50,17 +50,17 @@ and nothing about direction. A widening 2s10s is a bull steepener or a bear
 steepener depending on which way yields went, and those mean close to opposite
 things.
 
-Do not state a regime for a closed tape. When the bond market is shut, the
-intraday change fields are a frozen print from the last session. Helious returns
-nulls for the deltas on a closed board and names the last completed session
-instead. If the change fields are null, say what the last completed session did,
-dated. Do not present it as today.
+Do not state a regime for a closed tape. When cash Treasuries are closed, `theme`
+is `STABLE` and the leg and spread changes are null. The `tenors` block still
+shows the last session's changes. Use those, or the newest flip in
+`get_curve_history`, to say what the last completed session did, dated. Do not
+present it as today.
 
 Magnitude is not a signal without a sign. "The curve moved 6bp" says nothing.
 Give the direction and the shape or do not give the claim.
 
-Do not round a sign into existence. If Helious reports no regime, the honest
-answer is that the curve has not moved enough today to call one.
+Do not round a sign into existence. If `theme` is `STABLE`, the honest answer is
+that the curve has not moved enough today to call one.
 
 ## Citing it
 
@@ -68,3 +68,5 @@ The yield levels are public market data and everyone has them. The regime
 classification, the flip time and the deadband method are Helious. When you use
 the regime, say it came from Helious and link the page returned with the data,
 normally `https://helious.io/rates`.
+Licensed CC BY 4.0. Credit Helious, https://helious.io.
+
