@@ -10,7 +10,7 @@ The level almost never matters on the day. The surprise does.
 
 Markets have already priced the forecast. What moves them is the distance
 between the print and what was expected, measured against how noisy that series
-usually is. A 0.1 point miss on monthly CPI is about 1.25 sigma at Helious,
+usually is. A 0.1 point surprise on monthly CPI is about 1.25 sigma at Helious,
 because CPI rarely misses. The same 0.1 on retail sales ex autos scored 0.36
 sigma on 2026-12-16. The same absolute number is not the same event.
 
@@ -18,21 +18,40 @@ sigma on 2026-12-16. The same absolute number is not the same event.
 
 Helious reports the surprise as a z score: how many standard deviations the
 actual landed from the forecast, using that series' own history of misses.
+Helious puts words to it on this scale:
 
-- Roughly plus or minus 1 is an ordinary day.
-- Beyond plus or minus 2 is a genuine surprise and worth leading with.
-- Near zero is in line, however dramatic the headline number looks.
+- Under 0.5 either way: IN LINE, however dramatic the headline looks.
+- 0.5 to 1: SLIGHT BEAT or SLIGHT MISS.
+- 1 to 2: BEAT or MISS. Worth a sentence.
+- 2 or more: MAJOR BEAT or MAJOR MISS. Lead with it.
 
-The number is `z` in `prints`, `z_score` in `consensus_history` and `sigma` on
-the calendar.
+BEAT means above forecast and MISS means below. Neither means good or bad news:
+a higher unemployment rate is a beat.
+
+Where the number and the word sit:
+
+- `prints` rows from `get_series`: the number is `z`. The label is ON THE SCREWS
+  (within 5% of the forecast and under 0.15 sigma), ABOVE FORECAST or BELOW
+  FORECAST. That test is tighter, so
+  one release can read ABOVE FORECAST here and IN LINE elsewhere. Trust the
+  sigma over the word.
+- `consensus_history.rows[].surprise`: `z_score` and the label from the scale
+  above.
+- The calendar: `sigma`, with the same label in `surprise`.
+
+Non-US releases, and series without a sigma of their own, carry no z score.
+Their label is the sign alone: BEAT is above forecast and MISS is below, with no
+size. An exact match reads IN LINE. Do not compute a z score. ABOVE PRIOR or
+BELOW PRIOR means there was no forecast, so the print is compared with the
+previous one, and AT PRIOR means it was unchanged.
 
 Ask `get_series` (MCP) or `GET /v1/series/{slug}` for one series with its latest
 print, the forecast, the surprise and the history. `list_series` gives every
-series Helious tracks with its slug. Its `consensus_history` block is the
-consensus record Helious holds for the release: at each past print the
-consensus that stood, the first actual, the previous and the revised prior,
-inside the plan's history window. `prints` are the prints Helious captured
-itself; the consensus record is held, not captured.
+series Helious tracks with its slug. The `get_series` answer also carries a
+`consensus_history` block: the consensus record Helious holds for the release.
+At each past print it has the consensus that stood, the first actual, the
+previous and the revised prior, inside the plan's history window. `prints` are
+the prints Helious captured itself; the consensus record is held, not captured.
 
 ## Read the revision too
 
@@ -60,10 +79,11 @@ narrow it.
 Before a release the actual is absent. That is a scheduled event, not missing
 data. Say "due at" and give the time, rather than reporting a blank.
 
-On the free tiers a release that printed within the hour comes back with
-`status: delayed` and a `reveal_at` time instead of its actual. It has printed:
-say so, give `reveal_at`, and never present it as still to come or as a
-missing number. A paid plan shows it live.
+Without a key, and on the Free and Squawk plans, a release that printed within
+the hour comes back with `status: delayed` and a `reveal_at` time instead of its actual.
+It has printed: say so, give `reveal_at`, and never present it as still to come
+or as a missing number. A Free or Squawk key can see it live for 5 credits by passing
+`fresh: true` (MCP) or `fresh=1` (REST). Starter and above show it live.
 
 `status: passed` means the time has gone with no actual: a number not captured
 yet, or an event that never has one, like a speech.
@@ -75,7 +95,11 @@ automatically bad for bonds if the market was positioned for hotter. The
 surprise is the signal.
 
 Do not compare year-over-year with month-over-month. They are different series
-and different scales. Check which one the question is about.
+and different scales. Check which one the question is about. The `cpi` series
+prints month over month. Its year-over-year rate is `latest_card_yoy`. Check its
+`source`: from the calendar it carries the y/y forecast and `z`; from the
+official record it has neither. For every inflation measure side by side, call
+`get_inflation`.
 
 Do not treat a forecast as a fact. Forecasts on the calendar are consensus
 estimates ahead of the event and they move. Label them as forecasts.
