@@ -9,7 +9,7 @@ Four skills, each a `SKILL.md` your agent reads when a question touches its subj
 | `treasury-auction-results` | The tail against the when-issued yield, bid-to-cover, the indirect and direct split, why bills have no tail |
 | `economic-release-surprise` | Reading a print by its surprise against forecast in standard deviations, why the revision matters as much as the number |
 | `treasury-curve-regime` | The four curve regimes, how they flip, what a steepener or flattener says |
-| `helious-market-data` | Which Helious tool or endpoint answers which question, how to cite the source page, what each plan serves live |
+| `helious-market-data` | Which Helious tool or endpoint answers which question, how to cite the source page, how to handle limits and errors |
 
 The same files are published at [helious.io/.well-known/agent-skills](https://helious.io/.well-known/agent-skills/index.json). This repository is the GitHub copy so the usual installers find them.
 
@@ -30,10 +30,10 @@ claude plugin install helious@helious
 
 On Claude Code 2.1.292 or later the two steps are one: `claude plugin install helious --marketplace heliousio/skills`.
 
-The plugin adds the remote server `https://api.helious.io/mcp` (28 tools; without a key it answers five sample questions per conversation) and the four skills. To use your own key and plan limits, add the server yourself instead:
+The plugin adds the remote server `https://api.helious.io/mcp` (28 tools; without a key it gives five sample answers per conversation) and the four skills. To use your own key and plan limits, add the server yourself instead. Set the key as an environment variable without typing it into a command line. In bash, run `read -rs HELIOUS_API_KEY && export HELIOUS_API_KEY`: it shows no prompt, so paste the key and press Enter. In PowerShell 7.1 or later, run `$env:HELIOUS_API_KEY = Read-Host -MaskInput 'Helious key'`, and write `$env:HELIOUS_API_KEY` in place of `$HELIOUS_API_KEY` below. Check the variable before you add the server: if it is empty, the server is added with no key and runs on the free sample with no error. In bash `echo ${#HELIOUS_API_KEY}` must print more than 0; in PowerShell, `$env:HELIOUS_API_KEY.Length`.
 
 ```
-claude mcp add --transport http --scope user helious https://api.helious.io/mcp --header "Authorization: Bearer YOUR_KEY"
+claude mcp add --transport http --scope user helious https://api.helious.io/mcp --header "Authorization: Bearer $HELIOUS_API_KEY"
 ```
 
 You can also sign in instead of pasting a key. Add the account endpoint, then run `/mcp` in Claude Code and choose Authenticate:
@@ -42,7 +42,7 @@ You can also sign in instead of pasting a key. Add the account endpoint, then ru
 claude mcp add --transport http --scope user helious-account https://api.helious.io/mcp/account
 ```
 
-Claude Code treats `/mcp/account` and the plugin's `/mcp` as two servers, so turn the plugin's one off in `/mcp` or you get the 28 tools twice. Keys and plans: [helious.io/pricing](https://helious.io/pricing). Tool reference: [helious.io/developers/mcp-server](https://helious.io/developers/mcp-server/).
+Claude Code stores the header, key included, in `~/.claude.json`, so keep that file private. The `helious-account` server and the plugin's server are two servers: turn the plugin's one off in the `/mcp` menu, or you get the 28 tools twice. A server you add at the same `https://api.helious.io/mcp` address replaces the plugin's one. Keys and plans: [helious.io/pricing](https://helious.io/pricing). Tool reference: [helious.io/developers/mcp-server](https://helious.io/developers/mcp-server/).
 
 ## What the skills assume
 

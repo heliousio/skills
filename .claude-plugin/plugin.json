@@ -17,5 +17,6 @@
     "market-data",
     "rates"
   ],
-  "privacyPolicyUrl": "https://helious.io/privacy.html"
+  "privacyPolicyUrl": "https://helious.io/privacy.html",
+  "icon": "./.claude-plugin/icon.png"
 }
